@@ -1,0 +1,15 @@
+{
+  "name": "mergefest-leaderboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "serve -l 8080 .",
+    "test": "node --test",
+    "format": "prettier --write .",
+    "check": "prettier --check . && node --test"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "serve": "^14.2.8"
+  }
+}
