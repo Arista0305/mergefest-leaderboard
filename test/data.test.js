@@ -3,7 +3,7 @@ import test from "node:test";
 import { config } from "../js/config.js";
 import { pickSource } from "../js/data.js";
 
-test("previews and local runs use mock data", () => {
+test("local runs and the published copy use mock data", () => {
   assert.deepEqual(pickSource("localhost", ""), {
     mock: true,
     url: "mock/snapshot.json",

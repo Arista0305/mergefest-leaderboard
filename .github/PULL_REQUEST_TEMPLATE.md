@@ -17,7 +17,7 @@ Closes #
 - [ ] This PR closes exactly one issue, and I'm assigned to it
 - [ ] `npm run check` passes
 - [ ] Checked it with `?phase=before` and `?mock=empty` too, if my change shows up there
-- [ ] Checked the preview link
+- [ ] Checked it at phone width
 
 ## AI tools used
 

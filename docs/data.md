@@ -1,6 +1,6 @@
 # The standings data
 
-The MergeFest bot rebuilds this file a few seconds after anything changes, and the page fetches it every minute. Locally and in previews the page reads `mock/snapshot.json` (or `mock/empty.json`), which has the same shape but made-up people. Their handles have underscores, which GitHub doesn't allow, so none of them can be a real account.
+The MergeFest bot rebuilds this file a few seconds after anything changes, and the page fetches it every minute. Locally and on the published copy of `main` the page reads `mock/snapshot.json` (or `mock/empty.json`), which has the same shape but made-up people. Their handles have underscores, which GitHub doesn't allow, so none of them can be a real account.
 
 ```js
 {
