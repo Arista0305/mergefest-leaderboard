@@ -1,0 +1,4 @@
+# Where the real data comes from, and the workflows. Maintainers review these.
+/js/config.js @sommye-ctr
+/js/data.js @sommye-ctr
+/.github/ @sommye-ctr

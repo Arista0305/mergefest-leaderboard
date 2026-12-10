@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest something the leaderboard should show or do.
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it do?
+      description: What would you add or change, and who is it for? A sketch or a screenshot from another site is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: What data does it need?
+      description: Everything has to come from the bot's data (see docs/data.md). Say which fields you'd use.
