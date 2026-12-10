@@ -1,0 +1,61 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { rankBoard } from "../js/rank.js";
+
+const person = (handle, year, points, lastPointsAt = null) => ({
+  handle,
+  year,
+  points,
+  lastPointsAt,
+  solved: { easy: 0, medium: 0, hard: 0 },
+});
+
+test("more points ranks higher", () => {
+  const rows = rankBoard(
+    [person("a", 1, 15, "2026-12-16"), person("b", 2, 60, "2026-12-17")],
+    "all",
+  );
+  assert.deepEqual(
+    rows.map((r) => [r.rank, r.handle]),
+    [
+      [1, "b"],
+      [2, "a"],
+    ],
+  );
+});
+
+test("a tie goes to whoever got there first", () => {
+  const rows = rankBoard(
+    [person("late", 1, 30, "2026-12-20T10:00:00Z"), person("early", 1, 30, "2026-12-18T10:00:00Z")],
+    "all",
+  );
+  assert.deepEqual(
+    rows.map((r) => r.handle),
+    ["early", "late"],
+  );
+});
+
+test("people without points are not listed", () => {
+  const rows = rankBoard([person("a", 1, 15, "2026-12-16"), person("idle", 1, 0)], "all");
+  assert.deepEqual(
+    rows.map((r) => r.handle),
+    ["a"],
+  );
+});
+
+test("the 1st-year board ranks 1st years among themselves", () => {
+  const rows = rankBoard(
+    [person("senior", 2, 90, "2026-12-16"), person("fresher", 1, 30, "2026-12-17")],
+    "first",
+  );
+  assert.deepEqual(
+    rows.map((r) => [r.rank, r.handle]),
+    [[1, "fresher"]],
+  );
+});
+
+test("bad numbers in the data count as zero", () => {
+  const [row] = rankBoard([{ handle: "a", year: "1", points: "45", solved: { easy: "x" } }], "all");
+  assert.equal(row.points, 45);
+  assert.deepEqual(row.solved, { easy: 0, medium: 0, hard: 0 });
+});
