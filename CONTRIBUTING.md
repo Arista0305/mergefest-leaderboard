@@ -29,10 +29,13 @@ Work only from those fields. Don't add other data sources, a backend, logins or 
 
 ## Picking an issue
 
+Issues are labelled `easy` (1st years only, 15 points), `medium` (30) or `hard` (60). The full rules are on [mergefest.channeli.in](https://mergefest.channeli.in).
+
 Comment `/claim` on an open issue to take it. The MergeFest bot assigns it to you, or tells you why it can't. If the issue asks for a proposal, post your plan as a comment first and wait for a maintainer to agree.
 
 ## Pull requests
 
+- Open it against `main`, never `production`. Maintainers move `production`, which is what the live site serves, after checking `main`.
 - One issue per pull request, from a branch in your fork. The pull request must close that issue (`Closes #12`), and you must be assigned to it.
 - The title says what the pull request does, e.g. "Add a podium for the top three". It becomes the commit message when merged, so leave out issue numbers and prefixes like `feat:`.
 - If it isn't finished yet, open it as a draft.
