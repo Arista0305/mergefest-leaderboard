@@ -9,7 +9,6 @@ The MergeFest bot rebuilds this file a few seconds after anything changes, and t
   "event": { "start": "...", "end": "..." },
   "tiers": { "easy": { "points": 15 }, "medium": { "points": 30 }, "hard": { "points": 60 } },
   "contributors": [...],
-  "issues": [...],
   "events": [...]
 }
 ```
@@ -27,17 +26,6 @@ Everyone registered, including people with no points yet, sorted by points.
 | `points`       | Total points                                                                  |
 | `solved`       | Issues finished, by tier: `{ "easy": 2, "medium": 1, "hard": 0 }`             |
 | `lastPointsAt` | When their points last changed, or `null`. Ties go to whoever got there first |
-
-## issues
-
-Every issue with a difficulty label in the MergeFest repos.
-
-| Field                            |                                                  |
-| -------------------------------- | ------------------------------------------------ |
-| `repo`, `number`, `title`, `url` | Which issue                                      |
-| `tier`                           | `easy`, `medium` or `hard`                       |
-| `state`                          | `open` or `closed`                               |
-| `claimedBy`                      | Handle of whoever has it, or `null` if it's free |
 
 ## events
 

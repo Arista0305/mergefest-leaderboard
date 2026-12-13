@@ -23,7 +23,7 @@ Before pushing, run `npm run format` and `npm run check`.
 
 The page reads one JSON file that the MergeFest bot publishes. Locally it reads `mock/snapshot.json` instead, which is made up. [docs/data.md](docs/data.md) lists every field.
 
-Handles and issue titles are typed by other people, so put any text from the data through `escape()` before it goes into HTML.
+Treat all text from the data as untrusted: put it through `escape()` before it goes into HTML.
 
 Work only from those fields. Don't add other data sources, a backend, logins or trackers, and don't calculate points in the page. If a feature needs data the bot doesn't publish, say so on the issue and a maintainer will decide.
 
