@@ -35,11 +35,18 @@ test("a tie goes to whoever got there first", () => {
   );
 });
 
-test("people without points are not listed", () => {
-  const rows = rankBoard([person("a", 1, 15, "2026-12-16"), person("idle", 1, 0)], "all");
+test("people without points are listed last, without a rank", () => {
+  const rows = rankBoard(
+    [person("zed", 1, 0), person("a", 1, 15, "2026-12-16"), person("bob", 2, 0)],
+    "all",
+  );
   assert.deepEqual(
-    rows.map((r) => r.handle),
-    ["a"],
+    rows.map((r) => [r.rank, r.handle]),
+    [
+      [1, "a"],
+      [null, "bob"],
+      [null, "zed"],
+    ],
   );
 });
 
