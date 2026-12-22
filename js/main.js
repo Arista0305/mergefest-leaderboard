@@ -520,6 +520,7 @@ function syncBackToTop() {
 window.addEventListener("scroll", syncBackToTop, { passive: true });
 
 backToTop?.addEventListener("click", () => {
+  document.getElementById("search")?.focus({ preventScroll: true });
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
 });
