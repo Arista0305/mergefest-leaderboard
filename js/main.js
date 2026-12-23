@@ -519,7 +519,7 @@ function syncBackToTop() {
 
 window.addEventListener("scroll", syncBackToTop, { passive: true });
 
-backToTop?.addEventListener("click", () => {
+backToTop?.addEventListener("click", (event) => {
   if (event.detail === 0) {
     document.getElementById("search")?.focus({ preventScroll: true });
   }
