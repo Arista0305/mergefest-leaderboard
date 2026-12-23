@@ -130,8 +130,16 @@
             placeholder="Search by handle"
             aria-label="Search by handle"
             autocomplete="off"
+            autocapitalize="off"
             spellcheck="false"
           />
+        </div>
+        <p class="me-hint" id="meHint" hidden>
+          Open your profile and tap <b>This is me</b> to always see your rank.
+        </p>
+        <div class="me-bar" id="meBar" hidden>
+          <p class="me-note" id="meNote" role="status" aria-live="polite"></p>
+          <button type="button" id="meClear">Clear</button>
         </div>
 
         <div
@@ -163,9 +171,9 @@
                 <th class="num">#</th>
                 <th>Contributor</th>
                 <th class="num year">Year</th>
-                <th class="num" title="Easy issues solved">E</th>
-                <th class="num" title="Medium issues solved">M</th>
-                <th class="num" title="Hard issues solved">H</th>
+                <th class="num solved" title="Easy issues solved">E</th>
+                <th class="num solved" title="Medium issues solved">M</th>
+                <th class="num solved" title="Hard issues solved">H</th>
                 <th class="num">Points</th>
               </tr>
             </thead>
@@ -182,6 +190,8 @@
         </p>
       </div>
     </main>
+
+    <button type="button" class="me-float" id="meFloat" hidden></button>
 
     <dialog class="share" id="shareDialog" aria-labelledby="shareTitle">
       <form method="dialog">
